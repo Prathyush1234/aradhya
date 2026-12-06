@@ -394,27 +394,24 @@ function uWaOt(a=1){const sh=H('wSh')?.value||S.waSh||S.sh,tm=noSec(H('wTm')?.va
 Object.assign(window,{vAtt2,vAtt3,uPOt,uWaOt});const supM=(j=[{}].slice(1))=>(Array.isArray(j)?j:[]).filter((x={})=>x.document).map(supMc).sort((a={},b={})=>a.ms-b.ms),vSupFeed=(ar=[{}].slice(1),adm=0)=>ar.length?ar.map((m={})=>vSupM(m,adm)).join(''):'<div class="text-center py-4 tx ts">💬 സന്ദേശങ്ങൾ ഒന്നും ഇല്ല — അയക്കൂ.</div>';Object.assign(window,{supM,vSupFeed});
 // === END PART 19 ===
 // === START PART 20 ===
-function vAtt4(){const{y,m,sd,q,rows,otSum,sDt,curR}=window._va,hL=!!S.hLog;return C(F(`<div><b class="sm">📅 ${MN[m]} ${y} Daily Duty & Punch Logs</b><div><i>${hL?rows.length+' logs · OT: '+otSum+'h':'Biometric Duty, Shift & Overtime Register'}</i></div></div>`+L((hL?'':yrSw()+B("S.cY=tY();S.cM=tM();S.sD=tD();u()",
-("px-2.5 py-1 rx tx "+(y===tY()&&m===tM()?'bC':'sb ts')),`${MN[tM()].slice(0,3)} ${tY()} (Today ${tD()})`)+("<select onchange=\"set('cM',+this.value)\" class=\"bD tx\">"+(MN.map((n,i)=>("<option value=\""+(i)+"\" "+(i===m?'selected':'')+
-">"+(n.slice(0,3))+" "+y+"</option>")).join(''))+"</select>"))+B("set('hLog',S.hLog?0:1)",'bD tx',hL?'▼ Show':'▲ Hide')),hL?'flex-wrap':'bb flex-wrap m2')+
-(hL?'':F(L(['ALL','PRESENT','OT','LEAVE','HOLIDAY'].map(f=>B(("set('aFlt','"+(f)+"')"),("px-2 py-1 rx tx "+(S.aFlt===f?'bg-amber-500 text-slate-950':'sb tc')),
-f==='ALL'?("All ("+(rows.length)+")"):f==='OT'?("Overtime ("+(otSum)+"h)"):f)).join(''),'flex-wrap')+L(B("launchWa(oTx(otCyc(S.cM)))",'bt bg-emerald-600 text-white tx',
+function vAtt4(){const{y,m,sd,q,rows,otSum,sDt,curR}=W._va,hL=!!S.hLog,rws=W.tdRows?W.tdRows(rows,y,m):rows;return C(F(`<div><b class="sm">📅 ${MN[m]} ${y} Daily Duty & Punch Logs</b><div><i>${hL?rows.length+' logs · OT: '+otSum+'h':'Biometric Duty, Shift & Overtime Register'}</i></div></div>`+L((hL?'':yrSw()+B("S.cY=tY();S.cM=tM();S.sD=tD();u()",
+"px-2.5 py-1 rx tx "+(y===tY()&&m===tM()?'bC':'sb ts'),`${MN[tM()].slice(0,3)} ${tY()} (Today ${tD()})`)+"<select onchange=\"set('cM',+this.value)\" class=\"bD tx\">"+MN.map((n,i)=>"<option value=\""+i+"\" "+(i===m?'selected':'')+
+">"+n.slice(0,3)+" "+y+"</option>").join('')+"</select>"+(W.tdBtn?.()||''))+B("set('hLog',S.hLog?0:1)",'bD tx',hL?'▼ Show':'▲ Hide')),hL?'flex-wrap':'bb flex-wrap m2')+
+(hL?'':F(L(['ALL','PRESENT','OT','LEAVE','HOLIDAY'].map(f=>B("set('aFlt','"+f+"')","px-2 py-1 rx tx "+(S.aFlt===f?'bg-amber-500 text-slate-950':'sb tc'),
+f==='ALL'?"All ("+rows.length+")":f==='OT'?"Overtime ("+otSum+"h)":f)).join(''),'flex-wrap')+L(B("launchWa(oTx(otCyc(S.cM)))",'bt bg-emerald-600 text-white tx',
 '💬 WhatsApp Text')+B("dlPdf('ot')",'bt bg-[#0e3b52] text-cyan-200 border border-[#1b5b85] tx','⬇️ Download PDF')+B("S.dlMsg='';S.dlUrl='';set('pdfMod','mon')",
 'bt bD tc tx','📄 Monthly Details PDF')),'m2 flex-wrap')+
-D('space-y-1.5',rows.map((r={d:1,dt:'',w:'',sh:'',in:'',out:'',ot:0,st:'',dur:'',nt:'',wk:'',hol:'',oR:''})=>{const hd=isHdR(r),an=/AN|Afternoon|Second Half/i.test((r.dur||'')+' '+(r.nt||'')),t1=t2m(r.in),t2=t2m(r.out),df=t1&&t2?(t2>=t1?t2-t1:t2+1440-t1):0,wh=r.st==='P'?(df?Math.floor(df/60)+'h '+P(df%60)+'m':'8h 20m'):hd?(df?Math.floor(df/60)+'h '+P(df%60)+'m':'4h 10m'):'0h 00m',sLb=r.sh==='OFF'?(r.oR||'Off'):'Shift '+r.sh;return S1(F(L(("<div class=\"w-9 h-9 rx fc flex-col "+(hd?'bA':r.st==='P'||r.st==='On Duty'?'bg-emerald-500/20 te border border-emerald-500/40':r.oR?'bA':'sb ts')+
-"\"><span class=\"text-[8px]\">"+(r.w)+"</span><b class=\"sm\">"+(P(r.d))+"</b></div><div><div class=\"fl flex-wrap\"><b>"+(P(r.d))+" "+(MN[m].slice(0,3))+" "+y+"</b><span class=\"bD tx fm\">"+sLb+
-"</span></div><div class=\"tx fm\">IN: <u>"+(r.in)+"</u> · OUT: <em>"+(r.out)+"</em></div><div class=\"fl flex-wrap mt-1\">"+(r.oR?("<span class=\"px-1.5 rounded bg-purple-9"+
-"50 text-purple-300 tx\">"+(r.hol?'✨ Holiday: '+r.hol:r.oR)+" · വർക്കുണ്ടെങ്കിൽ OT</span>"):'')+(hd?("<span class=\"px-1.5 rounded bA tx\">📋 Half Day: "+(r.st==='P'?'CL':r.st)+" ("+(an?'AN':'FN')+")</span>"):['CL','EL','ML','HPL','SCL','SPL'].includes(r.st)?("<span class=\"px-1.5 rounded bg-rose-950 tr0 tx\">📋 Leave: "+
-(r.st)+"</span>"):'')+(r.nt?("<span class=\"px-1.5 rounded bg-amber-950 ta tx\">📝 Note: "+(r.nt)+"</span>"):'')+(r.wk?("<span class=\"px-1.5 rounded bg-teal-950 te tx\">✏️ Work: "+
-(r.wk)+"</span>"):'')+"</div></div>"))+
-L((r.ot?("<div class=\"text-right\"><span class=\"bD tx fm\">+"+(r.ot)+" hrs OT</span><div class=\"text-[8px] ta\">In "+(MN[r.d<=19?m:(m+1)%12].slice(0,3))+
-" OT Cycle</div></div>")+B(("event.stopPropagation();openWa('OUT','full_day_ot',"+(r.ot)+",nTm(),'"+(r.dt)+"')"),'bA px-2 py-1 rx tx','💬 Share'):'')+
-B(("event.stopPropagation();S.sD="+(r.d)+";set('aMod','note')"),'bD tx','✏️ Note/Work')+
-D('text-right',("<span class=\"px-2 py-0.5 rf tx "+(hd?'bA':r.st==='P'||r.st==='On Duty'?'bg-emerald-950 te':'sb ts')+"\"><b>"+(hd?("Half Day "+(r.st==='P'?'CL':r.st)):r.st==='P'?'Present':r.oR&&/^(WO|HOL)$/.test(r.st)?'Work = OT':r.st)+"</b></span><div class=\"text-[9px] ts"+
-" fm\">"+(wh)+"</div>"))),'flex-wrap'),'',("S.sD="+(r.d)+";set('aMod','punch')"))}).join(''))))+(window.vAttMod?window.vAttMod(m,
-sd,sDt,curR,q):'');}
+D('space-y-1.5',rws.map((r={d:1,dt:'',w:'',sh:'',in:'',out:'',ot:0,st:'',dur:'',nt:'',wk:'',hol:'',oR:''})=>{const hd=isHdR(r),an=/AN|Afternoon|Second Half/i.test((r.dur||'')+' '+(r.nt||'')),t1=t2m(r.in),t2=t2m(r.out),df=t1&&t2?(t2>=t1?t2-t1:t2+1440-t1):0,wh=r.st==='P'?(df?Math.floor(df/60)+'h '+P(df%60)+'m':'8h 20m'):hd?(df?Math.floor(df/60)+'h '+P(df%60)+'m':'4h 10m'):'0h 00m',sLb=r.sh==='OFF'?(r.oR||'Off'):'Shift '+r.sh;return S1(F(L("<div class=\"w-9 h-9 rx fc flex-col "+(hd?'bA':r.st==='P'||r.st==='On Duty'?'bg-emerald-500/20 te border border-emerald-500/40':r.oR?'bA':'sb ts')+
+"\"><span class=\"text-[8px]\">"+r.w+"</span><b class=\"sm\">"+P(r.d)+"</b></div><div><div class=\"fl flex-wrap\"><b>"+P(r.d)+" "+MN[m].slice(0,3)+" "+y+"</b><span class=\"bD tx fm\">"+sLb+
+"</span></div><div class=\"tx fm\">IN: <u>"+r.in+"</u> · OUT: <em>"+r.out+"</em></div><div class=\"fl flex-wrap mt-1\">"+(r.oR?"<span class=\"px-1.5 rounded bg-purple-950 text-purple-300 tx\">"+(r.hol?'✨ Holiday: '+r.hol:r.oR)+" · വർക്കുണ്ടെങ്കിൽ OT</span>":'')+(hd?"<span class=\"px-1.5 rounded bA tx\">📋 Half Day: "+(r.st==='P'?'CL':r.st)+" ("+(an?'AN':'FN')+")</span>":['CL','EL','ML','HPL','SCL','SPL'].includes(r.st)?"<span class=\"px-1.5 rounded bg-rose-950 tr0 tx\">📋 Leave: "+
+r.st+"</span>":'')+(r.nt?"<span class=\"px-1.5 rounded bg-amber-950 ta tx\">📝 Note: "+r.nt+"</span>":'')+(r.wk?"<span class=\"px-1.5 rounded bg-teal-950 te tx\">✏️ Work: "+
+r.wk+"</span>":'')+"</div></div>")+
+L((r.ot?"<div class=\"text-right\"><span class=\"bD tx fm\">+"+r.ot+" hrs OT</span><div class=\"text-[8px] ta\">In "+MN[r.d<=19?m:(m+1)%12].slice(0,3)+
+" OT Cycle</div></div>"+B("event.stopPropagation();openWa('OUT','full_day_ot',"+r.ot+",nTm(),'"+r.dt+"')",'bA px-2 py-1 rx tx','💬 Share'):'')+
+B("event.stopPropagation();S.sD="+r.d+";set('aMod','note')",'bD tx','✏️ Note/Work')+
+D('text-right',"<span class=\"px-2 py-0.5 rf tx "+(hd?'bA':r.st==='P'||r.st==='On Duty'?'bg-emerald-950 te':'sb ts')+"\"><b>"+(hd?"Half Day "+(r.st==='P'?'CL':r.st):r.st==='P'?'Present':r.oR&&/^(WO|HOL)$/.test(r.st)?'Work = OT':r.st)+"</b></span><div class=\"text-[9px] ts fm\">"+wh+"</div>")),'flex-wrap'),'',"S.sD="+r.d+";set('aMod','punch')")}).join(''))))+(W.vAttMod?.(m,sd,sDt,curR,q)||'');}
 function vAtt(){vAtt0();return vAtt1()+vAtt3()+vAtt4();}
-function mBox(t='',b=''){return D('fixed inset-0 z-50 fc p-4 bg-black/80',C(F(("<b class=\"sm\">"+(t)+"</b>")+B("set('aMod','')",'bD','✕'),'bb')+b,'w-full max-w-md'))}
+function mBox(t='',b=''){return D('fixed inset-0 z-50 fc p-4 bg-black/80',C(F("<b class=\"sm\">"+t+"</b>"+B("set('aMod','')",'bD','✕'),'bb')+b,'w-full max-w-md'))}
 const vDrR=(c='te',k='',b='')=>S1(`<b class="${c} tx block">${k}</b><i>${b}</i>`);
 Object.assign(window,{vAtt4,vAtt,mBox,vDrR});
 // === END PART 20 ===
@@ -949,10 +946,10 @@ function vAdmApk(){const c=apkCfg(),ch=(id='',lb='',v=0)=>`<label class="fl gap-
 // === END PART 56 ===
 // === START PART 57 ===
 function vApkMod(){const c=apkCfg(),pv=!!S.apkPrv,okU=/^https?:\/\/.+/i.test(c.downloadUrl),sn=(()=>{try{return sessionStorage.getItem(APK_SK)===String(c.apkCode)}catch{return 0}})();if(!pv&&(!c.enabled||!okU||(c.targetWebViewOnly&&!isWv()&&!/[?&]apk/i.test(location.search))||apkCd()>=c.apkCode||(!c.forceUpdate&&sn)))return'';return D('fixed inset-0 z-[75] fc p-4 bg-black/80 backdrop-blur-md',D('w-full max-w-md rounded-3xl bg-[#0b1b29] border-2 border-cyan-400/75 shadow-2xl overflow-hidden',F(L('📱<div><span class="bE px-2 py-0.5 rx text-[10px]">'+(pv?'PREVIEW':'NEW APK v'+supE(c.versionName))+'</span><b class="sm block mt-0.5">പുതിയ ആപ്പ് അപ്‌ഡേറ്റ് വന്നു!</b></div>')+(!c.forceUpdate||pv?B('snzApk()','bD','✕'):''),'bg-[#0d273b] px-4 py-3 bb')+D('p-4 space-y-3',S1(F(`<span class="tx ts">നിങ്ങളുടെ ആപ്പ്: #${apkCd()}</span><b class="te tx">പുതിയത്: v${supE(c.versionName)} (#${c.apkCode})</b>`)+`<div class="tx text-slate-100 mt-1">${supE(c.notesMl)}</div>`)+`<div class="sb tx space-y-1 text-cyan-100"><b class="ta">പഴയ ആപ്പ് മാറ്റി പുതിയത് ഇൻസ്റ്റാൾ ചെയ്യാൻ:</b><div>1. താഴെയുള്ള Download ബട്ടൺ അമർത്തുക</div><div>2. APK തുറന്ന് പഴയ ആപ്പിന് മുകളിൽ Install/Update നൽകുക</div></div>`+(S.apkDl&&okU?`<div class="bg-emerald-950/70 border border-emerald-500/50 rx p-2 tx"><a href="${supE(c.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="tc underline break-all">${supE(c.downloadUrl)}</a></div>`:'')+(okU?B('dlApk()','bt bE w-full py-2.5','📥 പുതിയ ആപ്പ് ഡൗൺലോഡ് ചെയ്യുക'):'<div class="ta tx text-center">Admin പാനലിൽ https:// APK ലിങ്ക് ചേർക്കുക</div>')+D(c.forceUpdate&&!pv?'grid grid-cols-1':'g2',B('okApk()','bt bC tx py-2','✅ ഇൻസ്റ്റാൾ ചെയ്തു')+(c.forceUpdate&&!pv?'':B('snzApk()','bt sb tx py-2',pv?'Close Preview':'പിന്നീട്'))))));}
-setTimeout(ldApk,400);["pageshow","focus"].map((e='')=>addEventListener(e,()=>ldApk()));Object.assign(W,{apkCd,apkCfg,ldApk,dlApk,okApk,snzApk,svApk,vAdmApk,vApkMod});
-// === END PART 57 ===
-// === END PART 57 ===
-// === END PART 57 ===
+function togTd(){S.tdOnly=S.tdOnly?0:1;if(S.tdOnly){S.cY=tY();S.cM=tM();S.sD=tD();S.aFlt='ALL';S.hLog=0}u()}
+const tdBtn=()=>B('togTd()','px-2.5 py-1 rx tx '+(S.tdOnly?'bE':'bD'),S.tdOnly?'👁️ Show All':'📌 Today Only');
+const tdRows=(rs=[{d:1}].slice(1),y=tY(),m=tM())=>(S.tdOnly&&y===tY()&&m===tM())?rs.filter((r={d:1})=>r.d===tD()):rs;
+setTimeout(ldApk,400);["pageshow","focus"].map((e='')=>addEventListener(e,()=>ldApk()));Object.assign(W,{apkCd,apkCfg,ldApk,dlApk,okApk,snzApk,svApk,vAdmApk,vApkMod,togTd,tdBtn,tdRows});
 // === END PART 57 ===
 // === START PART 50 ===
 function doExit(){S.exitMod=0;u();try{window.AppInventor?.setWebViewString?.("EXIT_APP");window.close();navigator.app?.exitApp?.();if(history.length>1)history.go(-history.length)}catch(e){}}
