@@ -715,7 +715,7 @@ chgBm=(d=0)=>{if(d===0){S.bYm=curYM();u();return}const[y,m]=(S.bYm||curYM()).spl
 setMInc=(k='i',v=0)=>{const ym=S.bYm||curYM(),n=Math.max(0,+v||0),mb=S.mBud=S.mBud||{};mb[ym]={...(mb[ym]||{}),[k]:n};if(k[1]){const sc=S.salCut=S.salCut||{};if(ym===curYM()||sc[k]==null)sc[k]=n}else{if(ym===curYM())S[k==='i'?'mInc':'mOt']=n;W.bkSal?.(ym)}u()},
 adC=()=>W.adC2?.(),
 adX=()=>{const a=+H('xA').value||0,rB=(H('xB')?.value||'needs').toLowerCase(),bk=rB==='cash in hand'?'cash_hand':rB,m=H('xM').value,t=H('xT').value.trim()||(bk==='savings'?'Savings':bk==='loan_ot'?'Extra OT Loan':bk==='cash_hand'?'Cash in Hand':isCH?.({m})?m.replace(/^\S+\s+/,''):'Daily Expense');if(a>0){const bid=W.bkAdj?.(m,-a);_adT({id:Date.now(),t,m,bk,a,dt:H('xD').value||bmDt(),...(bid?{bid}:{})});u()}};
-Object.assign(W,{selLn,selCc,calcEmiM,uHl,uPl,adHlTx,adPlTx,uGl,adGlTx,curYM,txYM,monTxs,fmtYM,bmDt,chgBm,setMInc,adC,adX});
+Object.assign(window,{selLn,selCc,calcEmiM,uHl,uPl,adHlTx,adPlTx,uGl,adGlTx,curYM,txYM,monTxs,fmtYM,bmDt,chgBm,setMInc,adC,adX});
 // === END PART 37 ===
 // === START PART 38 ===
 function ccDays(stD=15,duD=5){const d=tD();let toSt=stD-d;if(toSt<0)toSt+=30;let gr=duD-stD;if(gr<=0)gr+=30;return toSt+gr}
