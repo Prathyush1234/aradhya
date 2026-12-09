@@ -154,23 +154,8 @@ Object.assign(window,{gBox,isOffDt,t2m,calcOt,noSec,waTxt,togL,navPush,go,mOT,qO
 // === END PART 7 ===
 // === START PART 8 ===
 function vFront(){
-const ml=S.lang==="ml",opts=[["✓","permanent",ml?"സ്ഥിരം ജീവനക്കാരൻ":"Permanent Employee",S.name?"Signed in as "+S.name:(ml?"സ്ഥിരം ജീവനക്കാർക്കും ഓഫീസർമാർക്കും":"For regular CSL staff "+
-"& officers"),1],["02","contract",ml?"കരാർ ജീവനക്കാർ":"Company on Contract Employees","For employees of companies working on contract",0],...(S.more?[["03",
-"apprentice","Apprentice & Trainee","Yard trainees & apprentices",0],["04","vendor","Vendor & Contractor","Suppliers & external partners",0]]:[])];
-return ("<div class=\"py-2\"><div class=\"fl gap-3.5 mb-6\"><div onclick=\"tapLogo()\" title=\"3-Tap CSL Logo for Admin\" class=\"p-0.5 rf ring-2 ring-amber-500/70 bg-[#061522] shadow-["+
-"0_0_14px_rgba(245,158,11,0.25)] cursor-pointer active:scale-90\">"+(cslLogo(46))+"</div><div><h1 class=\"text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug\">Coch"+
-"in Shipyard Limited</h1><p class=\"text-[10px] sm:text-[11px] font-bold text-slate-300/80 tracking-wider uppercase mt-0.5\">A GOVERNMENT OF INDIA UNDERTAKING</p></div></div><div class=\"f"+
-"l gap-2.5 mb-2.5\"><span class=\"w-6 h-[3px] bg-amber-500 rf\"></span><span class=\"text-[11px] font-bold tracking-widest text-amber-400 uppercase\">COCHIN SHIPYARD · KOCHI, INDIA</spa"+
-"n></div><div class=\"mb-6\"><h2 class=\"text-[32px] sm:text-4xl font-extrabold text-white tracking-tight leading-[1.15] mb-2\">Welcome to your employee portal.</h2><p class=\"text-slate-300/80 text-sm sm:text-base font-normal\">Choose your employee category to continue.</p></div><div class=\"rounded-[28px] bg-[#061825]/90 backdrop-b"+
-"lur-xl p-5 shadow-2xl border border-[#0f354c] mb-6\"><div class=\"fb text-xs mb-3\"><span class=\"font-extrabold tracking-widest text-[#5e8b9f] uppercase text-[10px]\">SELECT YOUR CATE"+
-"GORY</span><span class=\"fm text-[#5e8b9f] text-[11px] font-semibold tracking-wider\">01 — 01</span></div><h3 class=\"text-lg sm:text-xl font-bold text-white mb-4 tracking-tight\">How "+
-"are you associated with CSL?</h3><div class=\"space-y-3 mb-3\">"+(opts.map(([n,c,t,d,a])=>rc(("go('signin','"+(c)+"')"),a?"cA":"border border-[#0e2c3e] bg-[#071825]/80",
-String(n),String(t),String(d),+a)).join(""))+"<div class=\"text-center pt-2\"><button onclick=\"set('more',!S.more)\" class=\"text-xs text-[#5e8b9f] font-medium\">"+
-(S.more?"Fewer categories ∧":"More categories (Apprentice / Vendor) ⌄")+"</button></div></div><div class=\"pt-3 border-t border-[#0d2f44] fb text-xs\"><div class=\"fl gap-2 text-slate-2"+
-"00 font-medium\"><span class=\"w-2 h-2 rf bg-teal-400 shadow-[0_0_8px_#2dd4bf] animate-pulse\"></span><span>Selected: Permanent Employee</span></div><button onclick=\"S.uSigned&&S.name"+
-"?go('attendance','permanent'):go('signin',S.cat||'permanent')\" class=\"text-cyan-400 font-bold fl gap-1\"><span>Continue</span><span>→</span></button></div></div><div class=\"fc gap-2"+
-" text-xs text-slate-300/80 font-medium py-1\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-"+
-"linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/></svg><span>For Cochin Shipyard employees and contract staff</span></div></div>");
+const ml=S.lang==="ml",opts=[["✓","permanent",ml?"സ്ഥിരം ജീവനക്കാരൻ":"Permanent Employee",S.name?"Signed in as "+S.name:(ml?"സ്ഥിരം ജീവനക്കാർക്കും ഓഫീസർമാർക്കും":"For regular CSL staff & officers"),1],["02","contract",ml?"കരാർ ജീവനക്കാർ":"Company on Contract Employees","For employees of companies working on contract",0],...(S.more?[["03","apprentice","Apprentice & Trainee","Yard trainees & apprentices",0],["04","vendor","Vendor & Contractor","Suppliers & external partners",0]]:[])];
+return `<div class="py-2"><div class="fl gap-3.5 mb-6"><div onclick="tapLogo()" title="3-Tap CSL Logo for Admin" class="p-0.5 rf ring-2 ring-amber-500/70 bg-[#061522] shadow-[0_0_14px_rgba(245,158,11,0.25)] cursor-pointer active:scale-90">${cslLogo(46)}</div><div><h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">Cochin Shipyard Limited</h1><p class="text-[10px] sm:text-[11px] font-bold text-slate-300/80 tracking-wider uppercase mt-0.5">A GOVERNMENT OF INDIA UNDERTAKING</p></div></div><div class="fl gap-2.5 mb-2.5"><span class="w-6 h-[3px] bg-amber-500 rf"></span><span class="text-[11px] font-bold tracking-widest text-amber-400 uppercase">COCHIN SHIPYARD · KOCHI, INDIA</span></div><div class="mb-6"><h2 class="text-[32px] sm:text-4xl font-extrabold text-white tracking-tight leading-[1.15] mb-2">Welcome to your employee portal.</h2><p class="text-slate-300/80 text-sm sm:text-base font-normal">Choose your employee category to continue.</p></div><div class="rounded-[28px] bg-[#061825]/90 backdrop-blur-xl p-5 shadow-2xl border border-[#0f354c] mb-6"><div class="fb text-xs mb-3"><span class="font-extrabold tracking-widest text-[#5e8b9f] uppercase text-[10px]">SELECT YOUR CATEGORY</span><span class="fm text-[#5e8b9f] text-[11px] font-semibold tracking-wider">01 — 01</span></div><h3 class="text-lg sm:text-xl font-bold text-white mb-4 tracking-tight">How are you associated with CSL?</h3><div class="space-y-3 mb-3">${opts.map(([n,c,t,d,a])=>rc(`go('signin','${c}')`,a?"cA":"border border-[#0e2c3e] bg-[#071825]/80",String(n),String(t),String(d),+a)).join("")}<div class="text-center pt-2"><button onclick="set('more',!S.more)" class="text-xs text-[#5e8b9f] font-medium">${S.more?"Fewer categories ∧":"More categories (Apprentice / Vendor) ⌄"}</button></div></div><div class="pt-3 border-t border-[#0d2f44] fb text-xs"><div class="fl gap-2 text-slate-200 font-medium"><span class="w-2 h-2 rf bg-teal-400 shadow-[0_0_8px_#2dd4bf] animate-pulse"></span><span>Selected: Permanent Employee</span></div><button onclick="S.uSigned&&S.name?go('attendance','permanent'):go('signin',S.cat||'permanent')" class="text-cyan-400 font-bold fl gap-1"><span>Continue</span><span>→</span></button></div></div><div class="fc gap-2 text-xs text-slate-300/80 font-medium py-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>For Cochin Shipyard employees and contract staff</span></div></div>`;
 }
 Object.assign(window,{vFront});function supId(nw=0){const k='csl_support_thread_id_v1';let id='';try{id=nw?'':String(localStorage.getItem(k)||'')}catch(_){}if(!/^[a-zA-Z0-9_-]{20,128}$/.test(id)){id='thr_'+(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36)+'k9m2x7').slice(0,24);try{localStorage.setItem(k,id)}catch(_){}}return id}async function supDel(tid='',tk=''){if(!tid||!tk)return;try{await fetch(FB_U+'/support_threads/'+tid,{method:'DELETE',headers:{Authorization:'Bearer '+tk}});S.admSupTid='';S.admSupMsgs=[];await supAll(tk)}catch(_){}}Object.assign(window,{supId,supDel});
 // === END PART 8 ===
@@ -336,18 +321,9 @@ const vAdmSupIn=()=>L('<input id="admSupIn" placeholder="Reply..." onkeydown="ev
 // === START PART 18 ===
 function vCal(){const{m,ml,dSh,sd,rot,clT}=vCal0();return vCalTop(m,ml,dSh,sd,rot,clT)+vCal4();}
 function qO(d=''){const v=prompt('Overtime (OT) hours for '+fD(d)+':',S.att[d]?.ot||0);if(v!==null)uDay({s:'P',ot:+v||0})}
-function vAtt1(){const{ml,aSh,sd,tm,on}=window._va,tO=isOffDt(tKey());return F(L(("<div onclick=\"tapLogo()\" title=\"3-Tap CSL Logo for Admin\" class=\"cursor-pointer active:scale-90\">"+(cslLogo(34))+"</div><div><div class=\"fl\"><u class=\"tracking-wid"+
-"est\">COCHIN SHIPYARD LIMITED</u><span class=\"px-1.5 rounded-full bg-teal-950 text-teal-300 border border-teal-500/40 text-[8px]\">Live</span></div><h1 class=\"sm\">Biometric Attendance & Shifts</h1></div>"))+L(B("go('calendar')",'bD','📅')+B("go('dashboard')",'bD rf tx','← Dashboard')),
-'m2')+
-C(L(("<div class=\"av\">"+((S.name||'C')[0])+"</div><div><b>"+(S.name||'New CSL Employee')+"</b> <span class=\"px-1.5 rounded-full bg-teal-950 text-teal-300 text-[8px] border border-tea"+
-"l-500/40\">"+(S.cat==='contract'?'ON CONTRACT':'PERMANENT')+"</span><div><i>Code: <b class=\"text-white\">"+(S.tok||'—')+"</b> · "+(S.dep||'CSL Shipyard')+
-"</i></div></div>"))+("<div class=\"text-right\"><b id=\"liveClk\" class=\"ta fm\">"+(nTm())+"</b><div><u id=\"liveDt\" class=\"tx\">"+(P(tD()))+" "+(MN[tM()].slice(0,
-3))+" "+(tY())+"</u> · <s>🛡️ Inside Yard</s></div></div>"),'fb')+D(("cd "+(on?'bg-gradient-to-r from-[#032a2f]/90 via-[#053d3b]/90 to-[#032029]/90 border-emerald-400/70':'bg-gradient-to-r from-[#061e2f]/90 via-[#08293d]/90 to-[#051c2c]/90 border-cyan-500/40')),F(L(("<span class=\"w-2.5 h-2.5 rf "+(on?'bg-emerald-400 animate-ping':'bg-cyan-400 animate-pulse')+"\"></span><u class=\"fm\">"+(ml?'ലൈവ് ബയോമെട്രിക് പഞ്ച് സ്റ്റേഷൻ':'LIVE BIOMETRIC PU'+
-'NCH')+"</u>"))+L(("<span id=\"liveClk2\" class=\"sb ta fm tx\">🟢 LIVE: "+(tm)+"</span>")+(S.cTm?("<span class=\"bA px-2 py-0.5 rx tx fm\">Preset: <b>"+
-(S.cTm)+"</b> <span onclick=\"set('cTm','')\">✕</span></span>"):'')+B("S.cY=tY();S.cM=tM();S.sD=tD();set('aMod','punch')",'bD tx','🕒 Duty Punch')+B("set('hPnc',S.hPnc?0:1)",'bD tx',S.hPnc?'▼ Show':'▲ Hide')),S.hPnc?'':'bb')+
-(S.hPnc?'':F(("<div class=\"my-1\"><div class=\"fl flex-wrap\"><b class=\"bs\">Shift "+(tO.sun?'C1':aSh)+" · "+(tO.sun?'Sunday C1 OT':sd[0])+"</b><span class=\"px-2 py-0.5 rf text-[9px] "+(on?'bg-emerald-950 te border border-emerald-500/40':'b'+
-'g-cyan-950 tc border border-cyan-500/40')+"\">"+(on?'ON DUTY':'OFF DUTY')+"</span>"+(tO.off?'<span class="bA px-1.5 py-0.5 rx text-[9px] fm">⚡ OFF DAY OT (Continuous)</span>':'')+"</div></div>")+(on?S1("<i>Duty Elapsed</i><b id=\"elapT\" "+
-"class=\"bs ta fm block\">00:00:00</b>",'text-right'):''))+vAtt2()));}
+function vAtt1(){const{ml,aSh,sd,tm,on}=window._va,tO=isOffDt(tKey());return F(L(`<div onclick="tapLogo()" title="3-Tap CSL Logo for Admin" class="cursor-pointer active:scale-90">${cslLogo(34)}</div><div><div class="fl"><u class="tracking-widest">COCHIN SHIPYARD LIMITED</u><span class="px-1.5 rounded-full bg-teal-950 text-teal-300 border border-teal-500/40 text-[8px]">Live</span></div><h1 class="sm">Biometric Attendance & Shifts</h1></div>`)+L(B("go('calendar')",'bD','📅')+B("go('dashboard')",'bD rf tx','← Dashboard')),'m2')+
+C(L(`<div class="av">${(S.name||'C')[0]}</div><div><b>${S.name||'New CSL Employee'}</b> <span class="px-1.5 rounded-full bg-teal-950 text-teal-300 text-[8px] border border-teal-500/40">${S.cat==='contract'?'ON CONTRACT':'PERMANENT'}</span><div><i>Code: <b class="text-white">${S.tok||'—'}</b> · ${S.dep||'CSL Shipyard'}</i></div></div>`)+`<div class="text-right"><b id="liveClk" class="ta fm">${nTm()}</b><div><u id="liveDt" class="tx">${P(tD())} ${MN[tM()].slice(0,3)} ${tY()}</u> · <s>🛡️ Inside Yard</s></div></div>`,'fb')+D(`cd ${on?'bg-gradient-to-r from-[#032a2f]/90 via-[#053d3b]/90 to-[#032029]/90 border-emerald-400/70':'bg-gradient-to-r from-[#061e2f]/90 via-[#08293d]/90 to-[#051c2c]/90 border-cyan-500/40'}`,F(L(`<span class="w-2.5 h-2.5 rf ${on?'bg-emerald-400 animate-ping':'bg-cyan-400 animate-pulse'}"></span><u class="fm">${ml?'ലൈവ് ബയോമെട്രിക് പഞ്ച് സ്റ്റേഷൻ':'LIVE BIOMETRIC PUNCH'}</u>`)+L(`<span id="liveClk2" class="sb ta fm tx">🟢 LIVE: ${tm}</span>`+(S.cTm?`<span class="bA px-2 py-0.5 rx tx fm">Preset: <b>${S.cTm}</b> <span onclick="set('cTm','')">✕</span></span>`:'')+B("S.cY=tY();S.cM=tM();S.sD=tD();set('aMod','punch')",'bD tx','🕒 Duty Punch')+B("set('hPnc',S.hPnc?0:1)",'bD tx',S.hPnc?'▼ Show':'▲ Hide')),S.hPnc?'':'bb')+
+(S.hPnc?'':F(`<div class="my-1"><div class="fl flex-wrap"><b class="bs">Shift ${tO.sun?'C1':aSh} · ${tO.sun?'Sunday C1 OT':sd[0]}</b><span class="px-2 py-0.5 rf text-[9px] ${on?'bg-emerald-950 te border border-emerald-500/40':'bg-cyan-950 tc border border-cyan-500/40'}">${on?'ON DUTY':'OFF DUTY'}</span>${tO.off?'<span class="bA px-1.5 py-0.5 rx text-[9px] fm">⚡ OFF DAY OT (Continuous)</span>':''}</div></div>`+(on?S1('<i>Duty Elapsed</i><b id="elapT" class="bs ta fm block">00:00:00</b>','text-right'):''))+vAtt2()));}
 function vDrIn3(p=drCalc()){const{d,pct,mSv,dpP,mo,rt}=p;return S1(F(`<b class="te tx">💎 സാലറി സേവിംഗ്: ${pct}% (${R(mSv)}/m)</b>`+L([10,15,20,25,30,40].map(x=>B(`uDr('pct',${x})`,`px-1.5 py-0.5 rx tx fm ${pct===x?'bE font-black':'sb ts'}`,x+'%')).join('')+B(`uDr('ot',${d.ot?0:1})`,`px-2 py-0.5 rx tx ${d.ot?'bA font-black':'sb ts'}`,d.ot?'✓ +50% OT':'+50% OT Off'),'flex-wrap'),'mb-1 flex-wrap')+D('g3 text-[10px]',`<div><i>Down Pay:</i><div class="fl mt-0.5">${[10,20,30,50].map(x=>B(`uDr('dp',${x})`,`px-1.5 py-0.5 rx tx fm ${dpP===x?'bC':'sb ts'}`,x+'%')).join('')}</div></div><div><i>Tenure:</i><div class="fl mt-0.5">${[24,36,48,60,84].map(x=>B(`uDr('mo',${x})`,`px-1.5 py-0.5 rx tx fm ${mo===x?'bC':'sb ts'}`,(x/12)+'Y')).join('')}</div></div><div><i>ROI %:</i><input type="number" step="0.1" value="${rt}" onchange="uDr('rt',this.value)" class="inp fm mt-0.5"/></div>`),'m2 bg-[#03121c] border-cyan-500/35')}
 const vSupHd=()=>F(L('<span class="av bg-amber-500/20 border border-amber-400/50 ta">🛡️</span><div><b class="sm">App Support</b><div><i class="ta">Contact Us · Helpdesk</i></div></div>')+B('S.supMod=0;u()','bD','✕'),'bg-[#04111b] px-4 py-3 bb');Object.assign(window,{vCal,qO,vAtt1,vDrIn3,vSupHd});
 // === END PART 18 ===
@@ -1018,7 +994,8 @@ F(`<div class="tx ts fm"><b>Bal:</b> CL <s class="ta">${f(av.CL)}d</s>${S.cat===
 C(L([['smart','Smart Holidays'],['sat','All 2nd/4th Sat'],['pin','Saved / Planned']].map(([k='',l=''])=>B(`set('lwMd','${k}')`,'px-2.5 py-1 rx tx '+(md===k?'bA font-black':'sb ts'),l)).join(''),'flex-wrap m2')+F(L([['all','All'],['0','0L Free'],['1','1 Leave'],['2','2–3L']].map(([k='',l=''])=>B(`set('lwLf','${k}')`,'px-2 py-0.5 rx tx '+(lf===k?'bE text-slate-950 font-black':'sb ts'),l)).join(''),'flex-wrap')+L((y===tY()?B(`set('lwUp',${up?0:1})`,'px-2 py-0.5 rx tx '+(up?'bD':'sb ts'),up?'🕒 Upcoming':'All Year'):'')+(S.cat==='contract'?['CL']:['CL','EL','HPL','SCL']).map((c='')=>B(`set('lwTp','${c}')`,'px-1.5 py-0.5 rx tx '+(tp===c?'bC':'sb ts'),c)).join(''),'flex-wrap'),'bt1 flex-wrap'))+
 (fl.length?fl.map((p,idx=0)=>lwCrd(p,idx,ml,tp,pn)).join(''):C('<i>No matching long weekend plans for this filter. Try switching filter or 2027.</i>','text-center'));
 }
-Object.assign(W,{lwCls,lwScan,lwRng,lwAp,lwClr,lwPin,lwWa,lwRf,lwDyB,vCalLW});
+const vDrHd=(w='',p=drCalc())=>w==='cash'?['te','💵 വഴി 1 (100% കാഷ്)',vDrW1(p)]:w==='loan'?['tc',`🏦 വഴി 2 (${p.dpP}% DP)`,vDrW2(p)]:['ta','⚖️ വഴി 3 (50% ഹൈബ്രിഡ്)',vDrW3(p)];
+Object.assign(window,{lwCls,lwScan,lwRng,lwAp,lwClr,lwPin,lwWa,lwRf,lwDyB,vCalLW,vDrHd});
 // === END PART 65 ===
 // === START PART 65 ===
 function vCalLW(){
@@ -1036,48 +1013,23 @@ C(L([['smart','Smart Holidays'],['sat','All 2nd/4th Sat'],['pin','Saved / Planne
 Object.assign(W,{lwCls,lwScan,lwRng,lwAp,lwClr,lwPin,lwWa,lwRf,lwDyB,vCalLW});
 // === END PART 65 ===
 // === START PART 50 ===
-function doExit(){S.exitMod=0;u();try{window.AppInventor?.setWebViewString?.("EXIT_APP");window.close();navigator.app?.exitApp?.();if(history.length>1)history.go(-history.length)}catch(e){}}
-function armBack(){lockP();if(S.view!=="dashboard"&&!window._hArm){window._hArm=1;navPush(S.view)}}
-window.addEventListener("click",armBack,{passive:true});
-function onHwBack(){if(window._ignHash)return;const n=Date.now();if(n-(window._lastBk||0)<220)return;window._lastBk=n;if(S.navOpen){togNav(0);return}if(S.supMod||S.aMod||S.pdfMod||S.waPrev||S.admOpen||S.slipOpen){S.supMod=0;S.aMod='';
-S.pdfMod='';S.waPrev='';S.admOpen=0;S.slipOpen=0;window._hArm=0;navPush(S.view);u();return}if(S.view!=='dashboard'){window._hArm=0;window._dashTs=n;S.view='dashboard';
-u();scrollTo(0,0);return}if(n-(window._dashTs||0)<500)return;doExit()}
-window.addEventListener('popstate',onHwBack);window.addEventListener('hashchange',onHwBack);
-try{screen.orientation?.addEventListener?.('change',lockP);document.addEventListener('fullscreenchange',lockP)}catch(e){}
-window.addEventListener('load',()=>setTimeout(()=>{lockP();if(S.view!=='dashboard')navPush(S.view)},80));
+const shErr=(e='')=>{const a=H('appView');if(a&&!a.innerHTML)a.innerHTML=C(`<b class="tr0">⚠️ App Error</b><div class="tx ts fm">${e}</div>`+D('g2 mt-2',B('LC.reload()','bt bC','↻ Reload')+B("try{LS.removeItem(K)}catch{}LC.reload()",'bt bg-rose-900','🔄 Reset')))};
+aL('error',e=>shErr(e?.message||'Script error'));
+function doExit(){S.exitMod=0;u();try{W.AppInventor?.setWebViewString?.("EXIT_APP");W.close();navigator.app?.exitApp?.();if(history.length>1)history.go(-history.length)}catch{}}
+function armBack(){lockP();if(S.view!=="dashboard"&&!W._hArm){W._hArm=1;navPush(S.view)}}
+aL("click",armBack,{passive:true});
+function onHwBack(){if(W._ignHash)return;const n=Date.now();if(n-(W._lastBk||0)<220)return;W._lastBk=n;if(S.navOpen){togNav(0);return}if(S.supMod||S.aMod||S.pdfMod||S.waPrev||S.admOpen||S.slipOpen){S.supMod=0;S.aMod='';S.pdfMod='';S.waPrev='';S.admOpen=0;S.slipOpen=0;W._hArm=0;navPush(S.view);u();return}if(S.view!=='dashboard'){W._hArm=0;W._dashTs=n;S.view='dashboard';u();scrollTo(0,0);return}if(n-(W._dashTs||0)<500)return;doExit()}
+['popstate','hashchange'].map(e=>aL(e,onHwBack));
+try{screen.orientation?.addEventListener?.('change',lockP);document.addEventListener('fullscreenchange',lockP)}catch{}
+aL('load',()=>setTimeout(()=>{lockP();if(S.view!=='dashboard')navPush(S.view)},80));
 (function initApp(){
-if(location.search.includes('cslDl=')){
-window._isDl=1;document.body.innerHTML='';document.body.style.background='#010911';
-try{
-const q=new URLSearchParams(location.search),tp=q.get('cslDl')||'pdf',m=+(q.get('m')??S.cM),att=q.get('att');
-S.pdfMod=q.get('mod')||'ot';S.cM=m;S.name=q.get('nm')||S.name;S.tok=q.get('tk')||S.tok;S.dep=q.get('dp')||S.dep;S.sh=q.get('sh')||S.sh;
-if(att)S.att={...S.att,...JSON.parse(att)};window._cDoc=null;
-const d=pDoc(m);trigDl(tp==='pdf'?d.uPdf:d.uJpg,tp==='pdf'?d.pdfFn:d.fn);
-const cls=()=>{try{window.close()}catch(e){}try{window.open('','_self')?.close()}catch(e){}try{if(history.length<=1)history.back()}catch(e){}};
-[350,750,1200].map(ms=>setTimeout(cls,ms));['click','touchstart'].map(e=>document.addEventListener(e,cls));
-}catch(e){}
-return;
-}
-try{
-H('cpBox')?.remove();document.querySelector('[onclick*="togCp"]')?.remove();lockP();chkUpd();
-const svgBlob=new Blob([cslLogo(512)],{type:'image/svg+xml'}),url=URL.createObjectURL(svgBlob),img=new Image();
-img.onload=()=>{
-const mk=(sz=192)=>{const c=document.createElement('canvas');c.width=c.height=sz;c.getContext('2d').drawImage(img,0,0,sz,sz);return c.toDataURL('image/png')};
-const i192=mk(192),i512=mk(512),u0=location.href.split('?')[0];if(H('apIcon'))H('apIcon').href=i192;
-const mf={id:u0,name:'My CSL - Cochin Shipyard Portal',short_name:'My CSL',description:'Cochin Shipyard Limited Official Employee Portal',start_url:u0,
-scope:'./',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'portrait',background_color:'#010911',theme_color:'#041521',icons:[{src:i192,
-sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
-if(H('mfLink'))H('mfLink').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf));
-};img.src=url;
-if(S.view!=='dashboard')navPush(S.view);
-}catch(e){}
-render();
+if(LC.search.includes('cslDl=')){W._isDl=1;document.body.innerHTML='';document.body.style.background='#010911';try{const q=new URLSearchParams(LC.search),tp=q.get('cslDl')||'pdf',m=+(q.get('m')??S.cM),att=q.get('att');S.pdfMod=q.get('mod')||'ot';S.cM=m;for(const[a,b]of[['nm','name'],['tk','tok'],['dp','dep'],['sh','sh']])S[b]=q.get(a)||S[b];if(att)S.att={...S.att,...JSON.parse(att)};W._cDoc=null;const d=pDoc(m);trigDl(tp==='pdf'?d.uPdf:d.uJpg,tp==='pdf'?d.pdfFn:d.fn);const cls=()=>{try{W.close()}catch{}try{W.open('','_self')?.close()}catch{}try{if(history.length<=1)history.back()}catch{}};[350,750,1200].map(ms=>setTimeout(cls,ms));['click','touchstart'].map(e=>document.addEventListener(e,cls))}catch{}return}
+try{H('cpBox')?.remove();document.querySelector('[onclick*="togCp"]')?.remove();lockP();chkUpd();const u0=LC.href.split('?')[0],g=new Image();g.onload=()=>{const mk=(z=192)=>{const c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(g,0,0,z,z);return c.toDataURL('image/png')};H('apIcon')&&(H('apIcon').href=mk(192));H('mfLink')&&(H('mfLink').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify({id:u0,name:'My CSL - Cochin Shipyard Portal',short_name:'My CSL',description:'Cochin Shipyard Limited Official Employee Portal',start_url:u0,scope:'./',display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'portrait',background_color:'#010911',theme_color:'#041521',icons:[192,512].map(z=>({src:mk(z),sizes:`${z}x${z}`,type:'image/png',purpose:z>200?'any maskable':'any'}))})))};g.src=URL.createObjectURL(new Blob([cslLogo(512)],{type:'image/svg+xml'}));if(S.view!=='dashboard')navPush(S.view)}catch{}
+try{render()}catch(e){shErr(e?.message||String(e))}
 })();
-window._FBC={apiKey:'AIzaSyBuLh50fs7h6VTu5S7mdXKsgM88OzQQgCw',authDomain:'vertical-kayak-488204-e7.firebaseapp.com',projectId:'vertical-kayak-488204-e7',appId:'1:1053548704763:web:87b0c70e8e1ab49333515e'};
-const vDrHd=(w='',p=drCalc())=>w==='cash'?['te','💵 വഴി 1 (100% കാഷ്)',vDrW1(p)]:w==='loan'?['tc',`🏦 വഴി 2 (${p.dpP}% DP)`,vDrW2(p)]:['ta','⚖️ വഴി 3 (50% ഹൈബ്രിഡ്)',vDrW3(p)];
-const vSupBbl=(A=0,m={})=>D('max-w-[85%] px-2 py-1.5 rx border tx '+(A?'bg-[#0b2333] border-amber-500/45':'bg-[#083344] border-cyan-500/45'),F(`<b class="${A?'ta':'tc'}">${A?'🛡️ App Support':supE(m.lb)}</b><i class="fm">${m.tm||''}</i>`,'gap-2 text-[9px]')+D('text-white whitespace-pre-wrap',supE(m.tx))),vSupM=(m={},adm=0)=>{const A=m.role==='admin';return D('flex flex-col '+((adm?A:!A)?'items-end':'items-start'),vSupBbl(A,m))};Object.assign(window,{doExit,armBack,onHwBack,vDrHd});
+W._FBC={apiKey:'AIzaSyBuLh50fs7h6VTu5S7mdXKsgM88OzQQgCw',authDomain:'vertical-kayak-488204-e7.firebaseapp.com',projectId:'vertical-kayak-488204-e7',appId:'1:1053548704763:web:87b0c70e8e1ab49333515e'};
+const vSupBbl=(A=0,m={})=>D('max-w-[85%] px-2 py-1.5 rx border tx '+(A?'bg-[#0b2333] border-amber-500/45':'bg-[#083344] border-cyan-500/45'),F(`<b class="${A?'ta':'tc'}">${A?'🛡️ App Support':supE(m.lb)}</b><i class="fm">${m.tm||''}</i>`,'gap-2 text-[9px]')+D('text-white whitespace-pre-wrap',supE(m.tx))),vSupM=(m={},adm=0)=>{const A=m.role==='admin';return D('flex flex-col '+((adm?A:!A)?'items-end':'items-start'),vSupBbl(A,m))};Object.assign(window,{doExit,armBack,onHwBack});
 </script>
-
 </body>
 </html>
 <!-- === END PART 50 === -->
