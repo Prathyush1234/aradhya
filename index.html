@@ -1,12 +1,49 @@
-<script>
-// === FIX PART 1 (Paste above </body>) ===
-(()=>{const W=window,_ok=(t='')=>t&&t!=='—'&&t!=='On Duty'?t:'';W._okT2=_ok;
-W.pToP=()=>{const s=H('pSt0');if(s&&isLvS(s.value)){s.value='P';S.lvMErr='';const e=H('pLvErr');if(e)e.innerHTML='';const n=H('pNt');if(n&&W._lN?.(n.value))n.value=''}};
-W.pOtU=()=>{W.pToP();if(H('pOt'))H('pOt').value=calcOt(H('pSh')?.value||S.sh,H('pOut')?.value||nTm(),0,H('pDt')?.value||tKey(),H('pIn')?.value||'')};
-W.pStChg=()=>{const s=H('pSt0'),v=s?.value||'P',dt=H('pDt')?.value||tKey(),sh=H('pSh')?.value||S.sh,oD=isOffDt(dt),sd=SH[sh]||SH.A2,e=H('pLvErr');if(isLvS(v)){const pr=S.att[dt]||{},dr=pr.s===v&&pr.dur?pr.dur:'Full Day',p=dt.split('-'),av=W.lvAvl?W.lvAvl(v,+p[0]||S.cY||tY(),p[1]?+p[1]-1:S.cM):99,nd=/Half/i.test(dr)?.5:1,sm=pr&&(pr.s===v||(/^(EL|ML)$/.test(pr.s||'')&&/^(EL|ML)$/.test(v))),cr=sm?(/Half/i.test(pr.dur||'')?.5:1):0,ok=(v==='ML'&&S.cat==='contract')||av+cr>=nd;S.lvMErr=ok?'':'⚠️ '+v+' അവൈലബിൾ ലീവ് ഇല്ല! ('+av+'d / '+nd+'d)';if(e)e.innerHTML=ok?'':S1('<b class="tr0 tx">'+S.lvMErr+'</b>','border-rose-500/80 bg-rose-950/75 m2');return}S.lvMErr='';if(e)e.innerHTML='';if(v==='P'||v==='On Duty'){const i=H('pIn'),o=H('pOut'),n=H('pNt');if(i&&!_ok(i.value))i.value=oD.sun?'08:00 AM':sd[1];if(o&&!_ok(o.value))o.value=oD.sun?'04:00 PM':sd[2];if(n&&W._lN?.(n.value))n.value='';W.pOtU()}};
-W.svP=W.svP2=()=>{const d=(H('pDt')?.value||'').trim(),sh=H('pSh')?.value||S.sh;if(!d)return;let st0=H('pSt0')?.value||'P';const pr=S.att[d]||{},oD=isOffDt(d),sd=SH[sh]||SH.A2,otRaw=Math.max(0,+H('pOt')?.value||0);if(otRaw>0&&isLvS(st0))st0='P';const L=isLvS(st0),W0=st0==='WO',dr=L&&pr.s===st0&&pr.dur?pr.dur:'Full Day';if(L){const p=d.split('-'),av=W.lvAvl?W.lvAvl(st0,+p[0]||S.cY||tY(),p[1]?+p[1]-1:S.cM):99,nd=/Half/i.test(dr)?.5:1,sm=pr&&(pr.s===st0||(/^(EL|ML)$/.test(pr.s||'')&&/^(EL|ML)$/.test(st0))),cr=sm?(/Half/i.test(pr.dur||'')?.5:1):0;if(!(st0==='ML'&&S.cat==='contract')&&av+cr<nd){S.lvMErr='⚠️ '+st0+' അവൈലബിൾ ലീവ് ഇല്ല! ('+av+'d / '+nd+'d)';const e=H('pLvErr');if(e)e.innerHTML=S1('<b class="tr0 tx">'+S.lvMErr+'</b>','border-rose-500/80 bg-rose-950/75 m2');return}}const hd=L&&isHdR({s:st0,dur:dr}),inV=W0?'—':L?(hd?_ok(H('pIn')?.value)||'—':'—'):(_ok(H('pIn')?.value)||(oD.sun?'08:00 AM':sd[1])),outV=W0?'—':L?(hd?_ok(H('pOut')?.value)||'—':'—'):(_ok(H('pOut')?.value)||(oD.sun?'04:00 PM':sd[2])),otV=L||W0?0:otRaw;let ntV=(H('pNt')?.value||'').trim();if(!L&&W._lN?.(ntV))ntV=otV>0?otV+'h OT':'';const wkV=(H('pWk')?.value||'').trim();S.sh=sh;S.att[d]={...pr,s:st0,sh,dur:L?(pr.s===st0?pr.dur||'':''):'',in:inV,out:outV,ot:otV,wk:wkV,nt:ntV,lvApp:L?1:0};const p=d.split('-');S.cY=+p[0]||tY();S.cM=(+p[1]||1)-1;S.sD=+p[2]||S.sD;S.lvMErr='';S.aMod='';W.syncLv2?.();W.showUpdNotif?.('✅ '+P(S.sD)+' '+MN[S.cM].slice(0,3)+' Saved! ('+(st0==='P'?'Present':st0)+(otV?' · +'+otV+'h OT':'')+')');u()};
-})();
-</script>
+<!-- === START PART 1 === -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="screen-orientation" content="portrait">
+<meta name="x5-orientation" content="portrait">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>My CSL - Cochin Shipyard Portal</title>
+<meta name="description" content="CSL Employee Portal">
+<meta name="theme-color" content="#041521">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My CSL">
+<link rel="manifest" id="mfLink" href="manifest.json">
+<link rel="apple-touch-icon" id="apIcon" href="apple-touch-icon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+html{zoom:var(--fs,1)}body{margin:0;background:#010911;color:#fff;min-height:100vh;font-size:12px}
+b,h1,h2,h3{font-weight:800}button,[onclick]{cursor:pointer}
+i,u,em,s{font-style:normal;text-decoration:none}
+i{font-size:10px;color:#94a3b8}u{font-size:10px;color:#22d3ee;font-weight:700}em{color:#fbbf24;font-weight:800}s{color:#34d399;font-weight:800}
+.bg1{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 50% 25%,#041d2e 0%,#03131f 55%,#010911 100%)}
+.shipM{mask-image:radial-gradient(ellipse 96% 88% at 74% 40%,black 52%,transparent 94%)}
+.shipI{width:100%;height:100%;background:url("/osv_ship.jpg") 72% 42%/cover no-repeat,radial-gradient(ellipse at 72% 42%,#0c4a6e 0%,#041d2e 55%,#010911 100%);filter:brightness(1.05) contrast(1.15) saturate(1.15);opacity:0.95}
+.cd{background:rgba(6,24,37,0.86);backdrop-filter:blur(12px);border:1px solid #0f354c;border-radius:16px;padding:11px;margin-bottom:9px;box-shadow:0 8px 24px #0007}
+.sb{background:rgba(7,24,37,0.8);border:1px solid #0e2c3e;border-radius:10px;padding:6px}
+.cA{border:2px solid #16b8d8;background:rgba(9,42,58,0.9);box-shadow:0 0 20px rgba(22,184,216,0.35)}
+.bt,.fc,.av{display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.av{width:32px;height:32px;border-radius:50px;background:#f59e0b;color:#020617;font-weight:900}
+.inp{width:100%;background:#04131e;border:1px solid #144254;border-radius:8px;padding:5px 8px;color:#fff;font-weight:700;margin-top:2px}
+.bt{padding:5px 9px;border-radius:9px;font-weight:800;gap:4px}.bC{background:#16b8d8;color:#031724;font-weight:800}.bE{background:#059669;color:#fff}.bA{background:#f59e0b33;border:1px solid #f59e0b;color:#fbbf24}
+.bD{background:#072233;border:1px solid #22d3ee55;color:#67e8f9;border-radius:9px;padding:4px 8px;font-weight:700}
+.fb,.fl{display:flex;align-items:center;gap:6px}.fb{justify-content:space-between}.bb{border-bottom:1px solid #0f354c;padding-bottom:5px}.bt1{border-top:1px solid #0f354c;padding-top:5px}
+.g2,.g3,.g4,.g5,.g7{display:grid;gap:5px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g7{grid-template-columns:repeat(7,1fr);gap:3px}
+.tx{font-size:10px}.sm{font-size:13px}.bs{font-size:15px}.lg{font-size:17px}.m2{margin-bottom:7px}.rx{border-radius:8px}.rf{border-radius:50px}
+.ts{color:#94a3b8}.tc{color:#22d3ee}.ta{color:#fbbf24}.te{color:#34d399}.tr0{color:#fb7185}.fm{font-family:monospace}#cpBox{display:none!important}
+@media print{body *{visibility:hidden}#otPrn,#otPrn *{visibility:visible}#otPrn{position:fixed;inset:0;width:100%;background:#fff}}
+</style>
+</head>
+<!-- === END PART 1 === -->
 <!-- === START PART 2 === -->
 <body class="flex flex-col min-h-screen">
 <div class="bg1"><div class="absolute right-0 top-6 w-[92%] sm:w-[75%] max-w-[660px] h-[380px] overflow-hidden shipM"><div class="shipI"></div><div class="absolute inset-0 bg-gradient-to-t from-[#020d18] via-transparent to-[#020d18]/35"></div></div></div>
