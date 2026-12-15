@@ -720,7 +720,7 @@ function vMonHl2(){const{hlEmi}=window._vm;return S1(("<b class=\"tc block mb-1\
 " Step-Up:</b><br><i>എല്ലാ വർഷവും CSL-ൽ Basic Increment & DA കൂടുമ്പോൾ EMI-ക്ക് പുറമെ 5%–10% തുക കൂടി പ്രതിമാസം അധികം അടയ്ക്കുക.</i></div><div><b class=\"te\">5. ക്രെഡിറ്റ് കാർഡ് / മറ്റ"+
 "് കടങ്ങൾ ഒഴിവാക്കുക:</b><br><i>ഹൗസ് ലോൺ ഉള്ളപ്പോൾ അനാവശ്യ EMI-കളോ ക്രെഡിറ്റ് കാർഡ് പലിശയോ വരുത്തരുത്.</i></div><div><b class=\"tr0\">6. Income Tax ലാഭം (Sec 24b & 80C):</b><br><i>പലിശയ"+
 "്ക്ക് <b>₹2,00,000 വരെയും (Sec 24b)</b> മുതലിന് <b>₹1,50,000 വരെയും (Sec 80C)</b> ടാക്സ് ഇളവ് നേടുക.</i></div></div>"),'bg-[#041a26] border-amber-500/40');}
-function crCrd(y=tY(),m=0){const c=W.crLv?.(y,m);if(!c?.ok)return'';const f=fLv,I=S.cat==='contract';return S1(F(`<b class="te tx">✨ ${y} Leave Credit (${MN[m].slice(0,3)})</b><span class="bD tx">${I?'CONTRACT':'CL+HPL+EL'}</span>`,'m2')+D('g4 text-center tx',[['CL-1','ta',`${f(c.c1)}/${c.q1}d`,`+${c.q1} Jan`],['CL-2','ta',`${f(c.c2)}/${c.q2}d`,c.q2?'+6 Jul':'Jul +6'],['HPL','tc',`+${f(c.ha)}d`,`${f(c.h)}d`],['EL','te',`+${f(c.ea)}d`,`${c.mn}m${c.sk?'-'+c.sk:''}·${f(c.e)}d`]].map(([t,cl,v,s])=>S1(`<i>${t}</i><b class="${cl} block">${v}</b><u>${s}</u>`)).join(''))+'<div class="text-[9px] ts mt-1">Dec 2026: no credit · ≥20d leave mo skips EL</div>','border-emerald-500/50 bg-[#041d24] m2')}
+function crCrd(){return''}
 Object.assign(window,{vMonHl1,vMonHl2,crCrd});
 // === END PART 43 ===
 // === START PART 44 ===
