@@ -1248,57 +1248,7 @@ aL('offline', () => { W._clSt = 'offline'; fbUiUpd(); });
 setTimeout(() => { if (navigator.onLine !== false) fbLoadMod().catch(() => {}); }, 350);
 Object.assign(W, { fbSnap, vClStrip, vClNav, vAutoDock, fbUiUpd, fbLoadMod, fbClPull, fbClPush, fbAuto, fbClTap, fbClCon, fbClOut });
 // === END PART 76 ===
-// === START PART 77 ===
-const MOM_K = 'csl_life_moments_v1';
-const MOM_CATS = [
-  ['family', '👨‍👩‍👧‍👦', 'കുടുംബം & വീട്', 'Family & Home'],
-  ['career', '⚓', 'CSL & ജോലി', 'CSL & Work'],
-  ['travel', '✈️', 'യാത്രകൾ', 'Travel & Trips'],
-  ['achievement', '🏆', 'നേട്ടങ്ങൾ', 'Milestones'],
-  ['gratitude', '🙏', 'സന്തോഷം & നന്ദി', 'Gratitude & Joy'],
-];
-const MOM_MDS = ['💖', '🎉', '⚓', '✈️', '🏆', '🙏', '😊', '🌅'];
-if (!Array.isArray(S.moments)) {
-  try {
-    const rm = JSON.parse(LS?.getItem?.(MOM_K) || '[]');
-    S.moments = Array.isArray(rm) ? rm : [];
-  } catch (_) { S.moments = []; }
-}
-function momSv(list) {
-  const sr = [...list].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (+b.createdAtMs || 0) - (+a.createdAtMs || 0));
-  S.moments = sr;
-  try { LS?.setItem?.(MOM_K, JSON.stringify(sr)); } catch (_) {}
-  u();
-}
-function momPick(t = '', c = 'family', m = '💖', s = '') {
-  S.mEd = 0; S.mFm = 1; S.mPhTmp = '';
-  u();
-  setTimeout(() => {
-    if (H('mTt')) H('mTt').value = t;
-    if (H('mDt')) H('mDt').value = tKey();
-    if (H('mCt')) H('mCt').value = c;
-    if (H('mMd')) H('mMd').value = m;
-    if (H('mSt')) H('mSt').value = s;
-    H('mTt')?.focus?.();
-  }, 30);
-}
-function upMomPh(el) {
-  const f = el?.files?.[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = async () => {
-    const p = await prepImg(String(r.result || ''), 540).catch(() => ({ o: '' }));
-    S.mPhTmp = /^data:image\//i.test(p.o || '') ? p.o : '';
-    const pv = H('mPhPv');
-    if (pv) pv.innerHTML = S.mPhTmp ? `<img src="${S.mPhTmp}" class="w-full h-28 object-cover rx mt-1"/>` : '';
-  };
-  r.readAsDataURL(f);
-}
-function svMom() {
-  const g = (id) => H(id)?.value?.trim() || '';
-  const tt = g('mTt');
-  if (!tt) { W.showUpdNotif?.('⚠️ തലക്കെട്ട് (Title) നൽകുക', 'bg-amber-400 text-slate-950', 2600); return; }
-  const now = Date.now(), ls = [...(S.moments || [])], ed = S.mEd;
+ [...(S.moments || [])], ed = S.mEd;
   const ex = ed ? ls.find(x => x.id === ed) : null;
   const ph = S.mPhTmp === '_DEL_' ? '' : (S.mPhTmp || ex?.photoDataUrl || '');
   const rec = {
@@ -1356,6 +1306,138 @@ function momBody() {
   const ml = S.lang === 'ml', all = Array.isArray(S.moments) ? S.moments : [], fl = S.mFl || 'all', q = (S.mQr || '').trim().toLowerCase();
   const ls = all.filter(x => (fl === 'all' || (fl === 'fav' ? x.isFavorite : x.category === fl)) && (!q || `${x.title} ${x.story} ${x.location} ${x.people}`.toLowerCase().includes(q)));
   if (!ls.length) {
+// === START PART 77 ===
+const MOM_K = 'csl_life_moments_v1';
+const MOM_CATS = [
+  ['family', '👨‍👩‍👧‍👦', 'കുടുംബം & വീട്', 'Family & Home'],
+  ['career', '⚓', 'CSL & ജോലി', 'CSL & Work'],
+  ['travel', '✈️', 'യാത്രകൾ', 'Travel & Trips'],
+  ['achievement', '🏆', 'നേട്ടങ്ങൾ', 'Milestones'],
+  ['gratitude', '🙏', 'സന്തോഷം & നന്ദി', 'Gratitude & Joy'],
+];
+const MOM_MDS = ['💖', '🎉', '⚓', '✈️', '🏆', '🙏', '😊', '🌅'];
+if (!Array.isArray(S.moments)) {
+  try {
+    const rm = JSON.parse(LS?.getItem?.(MOM_K) || '[]');
+    S.moments = Array.isArray(rm) ? rm : [];
+  } catch (_) { S.moments = []; }
+}
+function momSv(list) {
+  const sr = [...list].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (+b.createdAtMs || 0) - (+a.createdAtMs || 0));
+  S.moments = sr;
+  try { LS?.setItem?.(MOM_K, JSON.stringify(sr)); } catch (_) {}
+  u();
+}
+function momPick(t = '', c = 'family', m = '💖', s = '') {
+  S.mEd = 0; S.mFm = 1; S.mPhTmp = '';
+  u();
+  setTimeout(() => {
+    const dt = tKey();
+    if (H('mTt')) H('mTt').value = t;
+    if (H('mDt')) H('mDt').value = dt;
+    if (H('mDtT')) H('mDtT').value = fD(dt);
+    if (H('mCt')) H('mCt').value = c;
+    if (H('mMd')) H('mMd').value = m;
+    if (H('mSt')) H('mSt').value = s;
+    H('mTt')?.focus?.();
+  }, 30);
+}
+function mSyncD(v = '') {
+  const m = String(v || '').trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+  if (!m || +m[2] < 1 || +m[2] > 12 || +m[1] < 1 || +m[1] > 31) return '';
+  const iso = `${m[3]}-${P(+m[2])}-${P(+m[1])}`;
+  if (H('mDt')) H('mDt').value = iso;
+  return iso;
+}
+function upMomPh(el) {
+  const f = el?.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const g = new Image();
+    g.onload = () => {
+      try {
+        const s = Math.min(1, 560 / Math.max(g.width || 560, g.height || 560));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(g.width * s));
+        c.height = Math.max(1, Math.round(g.height * s));
+        c.getContext('2d')?.drawImage(g, 0, 0, c.width, c.height);
+        S.mPhTmp = c.toDataURL('image/jpeg', 0.68);
+        const pv = H('mPhPv');
+        if (pv) pv.innerHTML = `<img src="${S.mPhTmp}" class="w-full h-28 object-cover rx mt-1"/>`;
+      } catch (_) {}
+    };
+    g.src = String(r.result || '');
+  };
+  r.readAsDataURL(f);
+}
+function svMom() {
+  const g = (id) => H(id)?.value?.trim() || '';
+  const tt = g('mTt');
+  if (!tt) { W.showUpdNotif?.('⚠️ തലക്കെട്ട് (Title) നൽകുക', 'bg-amber-400 text-slate-950', 2600); return; }
+  const now = Date.now(), ls = [...(S.moments || [])], ed = S.mEd;
+  const ex = ed ? ls.find(x => x.id === ed) : null;
+  const ph = S.mPhTmp === '_DEL_' ? '' : (S.mPhTmp || ex?.photoDataUrl || '');
+  const dtIso = mSyncD(g('mDtT')) || g('mDt') || tKey();
+  const rec = {
+    id: ex ? ex.id : 'mom_' + now,
+    title: tt.slice(0, 140),
+    date: dtIso,
+    category: g('mCt') || 'family',
+    mood: g('mMd') || '💖',
+    location: g('mLc').slice(0, 80),
+    people: g('mPp').slice(0, 100),
+    story: g('mSt').slice(0, 2000),
+    isFavorite: !!H('mFv')?.checked,
+    photoDataUrl: ph || undefined,
+    createdAtMs: ex ? ex.createdAtMs : now,
+    updatedAtMs: now,
+  };
+  const nx = ex ? ls.map(x => x.id === ed ? rec : x) : [rec, ...ls];
+  S.mFm = 0; S.mEd = 0; S.mPhTmp = '';
+  W.showUpdNotif?.(ex ? '✅ നിമിഷം അപ്‌ഡേറ്റ് ചെയ്തു!' : '💖 നല്ല നിമിഷം സേവ് ചെയ്തു!');
+  momSv(nx);
+}
+function edMom(id) {
+  const x = (S.moments || []).find(i => i.id === id);
+  if (!x) return;
+  S.mEd = id; S.mFm = 1; S.mPhTmp = '';
+  u();
+  setTimeout(() => {
+    const dt = x.date || tKey();
+    if (H('mTt')) H('mTt').value = x.title || '';
+    if (H('mDt')) H('mDt').value = dt;
+    if (H('mDtT')) H('mDtT').value = fD(dt);
+    if (H('mCt')) H('mCt').value = x.category || 'family';
+    if (H('mMd')) H('mMd').value = x.mood || '💖';
+    if (H('mLc')) H('mLc').value = x.location || '';
+    if (H('mPp')) H('mPp').value = x.people || '';
+    if (H('mSt')) H('mSt').value = x.story || '';
+    if (H('mFv')) H('mFv').checked = !!x.isFavorite;
+    if (H('mPhPv') && x.photoDataUrl) H('mPhPv').innerHTML = `<img src="${x.photoDataUrl}" class="w-full h-28 object-cover rx mt-1"/>`;
+  }, 30);
+}
+function favMom(id) {
+  momSv((S.moments || []).map(x => x.id === id ? { ...x, isFavorite: !x.isFavorite, updatedAtMs: Date.now() } : x));
+}
+function delMom(id) {
+  if (S.mDl === id) { S.mDl = 0; momSv((S.moments || []).filter(x => x.id !== id)); }
+  else { S.mDl = id; u(); }
+}
+function waMom(id) {
+  const x = (S.moments || []).find(i => i.id === id);
+  if (!x) return;
+  const tx = `${x.mood || '💖'} *${x.title}*\n📅 ${fD(x.date)}${x.location ? ' · 📍 ' + x.location : ''}${x.people ? '\n👥 ' + x.people : ''}${x.story ? '\n\n' + x.story : ''}\n\n— My CSL Life Moments`;
+  try { navigator.clipboard?.writeText?.(tx); } catch (_) {}
+  try { W.AppInventor?.setWebViewString?.(tx); } catch (_) {}
+  LC.href = 'https://wa.me/?text=' + encodeURIComponent(tx);
+}
+// === END PART 77 ===
+// === START PART 78 ===
+function momBody() {
+  const ml = S.lang === 'ml', all = Array.isArray(S.moments) ? S.moments : [], fl = S.mFl || 'all', q = (S.mQr || '').trim().toLowerCase();
+  const ls = all.filter(x => (fl === 'all' || (fl === 'fav' ? x.isFavorite : x.category === fl)) && (!q || `${x.title} ${x.story} ${x.location} ${x.people}`.toLowerCase().includes(q)));
+  if (!ls.length) {
     return S1(
       `<div class="text-center py-2"><b class="sm">${ml ? 'നമ്മുടെ ജീവിതത്തിലെ മറക്കാൻ പറ്റാത്ത നിമിഷങ്ങൾ' : 'Cherish Your Good Life Moments'}</b><div><i>${ml ? 'താഴെ ഒരെണ്ണം തിരഞ്ഞെടുക്കാം അല്ലെങ്കിൽ + Add അമർത്താം' : 'Pick an idea below or tap + Add'}</i></div></div>` +
       D('g2 mt-2', [['കുടുംബത്തോടൊപ്പം സന്തോഷം', 'family', '💖'], ['CSL-ലെ അഭിമാന നിമിഷം', 'career', '⚓'], ['മറക്കാൻ പറ്റാത്ത യാത്ര', 'travel', '✈️'], ['ജീവിതത്തിലെ നേട്ടം', 'achievement', '🏆']].map(([t, c, m]) => B(`momPick('${t}','${c}','${m}')`, 'sb tx p-2.5 text-left', m + ' ' + t)).join('')),
@@ -1365,27 +1447,31 @@ function momBody() {
   return ls.map(x => {
     const ct = MOM_CATS.find(c => c[0] === x.category) || MOM_CATS[0], dl = S.mDl === x.id;
     return S1(
-      F(`<div class="fl min-w-0"><span class="text-xl">${supE(x.mood || ct[1])}</span><div class="min-w-0"><b class="block truncate">${supE(x.title)}</b><i>${fD(x.date)}${x.location ? ' · ' + supE(x.location) : ''}</i></div></div>` +
+      F(`<div class="fl min-w-0"><span class="text-xl">${supE(x.mood || ct[1])}</span><div class="min-w-0"><b class="block truncate">${supE(x.title)}</b><i class="fm">📅 ${fD(x.date)}${x.location ? ' · ' + supE(x.location) : ''}</i></div></div>` +
         B(`favMom('${x.id}')`, 'bD px-2 py-1 ' + (x.isFavorite ? 'ta' : 'ts'), x.isFavorite ? '★' : '☆'), 'mb-1') +
       (x.people ? `<div class="tx tc mb-1">👥 ${supE(x.people)}</div>` : '') +
       (x.story ? `<div class="tx text-slate-200 whitespace-pre-line mb-1.5">${supE(x.story)}</div>` : '') +
       (x.photoDataUrl ? `<img src="${x.photoDataUrl}" class="w-full h-36 object-cover rx mb-1.5"/>` : '') +
-      (dl ? F(`<i class="tr0">നീക്കം ചെയ്യണോ?</i>` + L(B('S.mDl=0;u()', 'bD tx', 'No') + B(`delMom('${x.id}')`, 'bt bg-rose-700 text-white tx', 'Delete')))
-        : F(L(B(`edMom('${x.id}')`, 'bD tc tx', '✏️ Edit') + B(`waMom('${x.id}')`, 'bD te tx', '💬 Share')), B(`delMom('${x.id}')`, 'bD tr0 tx', '🗑️'))),
+      (dl ? F(`<i class="tr0 font-bold">ഈ ഓർമ്മ Delete ചെയ്യണോ?</i>` + L(B('S.mDl=0;u()', 'bD tx px-3', 'No') + B(`delMom('${x.id}')`, 'bt bg-rose-700 text-white tx px-3', 'Yes, Delete')))
+        : F(L(B(`edMom('${x.id}')`, 'bD tc tx', '✏️ Edit') + B(`waMom('${x.id}')`, 'bD te tx', '💬 Share')) + B(`delMom('${x.id}')`, 'bD tr0 tx px-2.5', '🗑️ Delete'))),
       'm2'
     );
   }).join('');
 }
 function momSrch(v = '') { S.mQr = v; const e = H('momLst'); if (e) e.innerHTML = momBody(); }
 function vMom() {
-  const ml = S.lang === 'ml', all = Array.isArray(S.moments) ? S.moments : [], fl = S.mFl || 'all';
+  const ml = S.lang === 'ml', all = Array.isArray(S.moments) ? S.moments : [], fl = S.mFl || 'all', dt0 = (S.mEd && all.find(x => x.id === S.mEd)?.date) || tKey();
   const fvC = all.filter(x => x.isFavorite).length, yrC = all.filter(x => (x.date || '').startsWith(String(tY()))).length;
   const tabs = [['all', ml ? 'എല്ലാം' : 'All'], ['fav', '★ Fav'], ...MOM_CATS.map(([k, ic, lm, le]) => [k, ic + ' ' + (ml ? lm.split(' ')[0] : le.split(' ')[0])])];
+  const dtRow = `<div><i>📅 ${ml ? 'തീയതി (Date · DD/MM/YYYY)' : 'Date (DD/MM/YYYY)'}</i><div class="fl gap-1.5"><input id="mDt" type="date" value="${dt0}" style="color-scheme:dark" oninput="H('mDtT')&&(H('mDtT').value=fD(this.value))" class="inp flex-1"/><input id="mDtT" type="text" value="${fD(dt0)}" placeholder="DD/MM/YYYY" oninput="mSyncD(this.value)" class="inp w-28 fm text-center"/></div></div>`;
   const fm = S.mFm ? S1(
     F(`<b class="tc">${S.mEd ? '✏️ നിമിഷം തിരുത്തുക' : '💖 പുതിയ നല്ല നിമിഷം'}</b>` + B("S.mFm=0;S.mEd=0;S.mPhTmp='';u()", 'bD tx', '✕')) +
-    D('mt-2 space-y-2', ip('mTt', ml ? 'തലക്കെട്ട് (ഉദാ: കുടുംബ സന്തോഷം / യാത്ര)' : 'Moment Title *') +
-      D('g2', ip('mDt', '', 'date', tKey()) + `<select id="mCt" class="inp">${MOM_CATS.map(([k, ic, lm, le]) => `<option value="${k}">${ic} ${ml ? lm : le}</option>`).join('')}</select>`) +
-      D('g3', `<select id="mMd" class="inp">${MOM_MDS.map(e => `<option value="${e}">${e}</option>`).join('')}</select>` + ip('mLc', ml ? 'സ്ഥലം' : 'Location') + ip('mPp', ml ? 'കൂടെയുള്ളവർ' : 'With Whom')) +
+    D('mt-2 space-y-2',
+      `<div><i>✨ ${ml ? 'തലക്കെട്ട് (Title)' : 'Moment Title'} *</i>` + ip('mTt', ml ? 'ഉദാ: കുടുംബ സന്തോഷം / യാത്ര' : 'Moment Title *') + '</div>' +
+      dtRow +
+      D('g2', `<div><i>📂 ${ml ? 'വിഭാഗം' : 'Category'}</i><select id="mCt" class="inp">${MOM_CATS.map(([k, ic, lm, le]) => `<option value="${k}">${ic} ${ml ? lm : le}</option>`).join('')}</select></div>` +
+        `<div><i>😊 ${ml ? 'ഇമോജി' : 'Mood'}</i><select id="mMd" class="inp">${MOM_MDS.map(e => `<option value="${e}">${e}</option>`).join('')}</select></div>`) +
+      D('g2', `<div><i>📍 ${ml ? 'സ്ഥലം' : 'Location'}</i>` + ip('mLc', ml ? 'സ്ഥലം' : 'Location') + '</div>' + `<div><i>👥 ${ml ? 'കൂടെയുള്ളവർ' : 'With Whom'}</i>` + ip('mPp', ml ? 'കൂടെയുള്ളവർ' : 'With Whom') + '</div>') +
       `<textarea id="mSt" rows="3" placeholder="${ml ? 'മനസ്സിൽ തങ്ങിയ ഓർമ്മക്കുറിപ്പ്...' : 'Write why this moment is special...'}" class="inp tx"></textarea>` +
       F(`<label class="bD tx px-2.5 py-1.5 cursor-pointer">📷 Photo<input type="file" accept="image/*" onchange="upMomPh(this)" class="hidden"/></label>` +
         `<label class="fl gap-1.5 tx ta cursor-pointer"><input id="mFv" type="checkbox" checked class="accent-amber-400"/>★ Favorite</label>` +
@@ -1397,8 +1483,8 @@ function vMom() {
     `<input value="${supE(S.mQr || '')}" oninput="momSrch(this.value)" placeholder="${ml ? 'ഓർമ്മകൾ തിരയുക...' : 'Search moments...'}" class="inp mb-2"/>` +
     L(tabs.map(([k, l]) => B(`set('mFl','${k}')`, 'px-2.5 py-1 rx tx shrink-0 ' + (fl === k ? 'bC' : 'sb ts'), l)).join(''), 'overflow-x-auto pb-1 m2') + fm + `<div id="momLst">${momBody()}</div>`);
 }
-Object.assign(W, { MOM_K, momSv, momPick, upMomPh, svMom, edMom, favMom, delMom, waMom, momBody, momSrch, vMom });
-// === END PART 77 ===
+Object.assign(W, { MOM_K, momSv, momPick, mSyncD, upMomPh, svMom, edMom, favMom, delMom, waMom, momBody, momSrch, vMom });
+// === END PART 78 ===
 // === START PART 50 ===
 const shErr = (e = '') => { const a = H('appView'); if (a && !a.innerHTML) a.innerHTML = C(`<b class="tr0">⚠️ App Error</b><div class="tx ts fm">${e}</div>` + D('g2 mt-2', B('LC.reload()', 'bt bC', '↻ Reload') + B("try{LS.removeItem(K)}catch(_){}LC.reload()", 'bt bg-rose-900', '🔄 Reset'))); };
 aL('error', e => shErr(e?.message || 'Script error'));
